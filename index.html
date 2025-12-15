@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fakestore</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background-color: #f8f8f8;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo h1 {
+            margin-right: 10px;
+        }
+        .logo img {
+            height: 40px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+        }
+        #cart-compte {
+            padding: 5px 10px;
+        }
+        .home {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+        .home-text {
+            max-width: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .home-img img {
+            max-width: 100%;
+            height: auto;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .product-card {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+        }
+        .about, .contact {
+            padding: 20px;
+        }
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 400px;
+        }
+        .contact form input, .contact form textarea {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .contact form button {
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #f8f8f8;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        .lien {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 10px;
+        }
+        .lien div a {
+            display: block;
+            margin: 5px 0;
+            text-decoration: none;
+            color: #333;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Fakestore</h1>
+            <div>
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQdc7BN-6dZuRA4TmvR8L2qqpczcglHmbIvQ&s" alt="">
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <button id="cart-compte">Cart (0)</button>
+    </header>
+    <main>
+        <div class="home">
+            <div class="home-text">
+                <h2>Welcome to Fakestore</h2>
+                <p>Your one-stop shop for all your needs!</p>
+            </div>
+            <div class="home-img">
+                <img src="https://img.freepik.com/free-vector/shopping-online-concept-illustration_114360-6261.jpg?w=740&t=st=1697047203~exp=1697047803~hmac=5b1f3e27e1f4f4e4e1c3b5e6fd5c8e2b3f4a6e1c9e8f7d6e8c9f4e5e6f7e8f9" alt="">   
+            </div>
+        </div>
+
+        <section class="products">
+            <!-- Products will be dynamically loaded here -->
+        </section>
+        <!-- About page -->
+        <section class="about">
+            <h2>About Fakestore</h2>
+            <p>Fakestore is dedicated to providing the best online shopping experience. We offer a wide range of products at competitive prices.</p>  
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Consequuntur velit quam cupiditate laudantium nam saepe fuga, voluptates pariatur quidem hic natus eius unde veniam! Nobis quam nemo quod corrupti aperiam.</p>  
+        </section>
+        <!-- Contact page -->
+        <section class="contact">
+            <h2>Contact Us</h2>
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" required></textarea>
+                
+                <button type="submit">Send</button>
+            </form>
+        </section>
+    </main>
+    <!-- footer -->
+    <footer>
+        <div class="lien">
+            <div class="links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="socilamedias">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">Instagram</a>
+        </div>  
+        <div class="contacUs">
+            <p>Email: fakestore@gmail.com</p>
+            <p>Phone: +123 456 7890</p>
+        </div>
+        </div>
+        <p>&copy; 2025 Fakestore. All rights reserved.</p> 
+    </footer>
+    <script>
+        // Fetch products from Fake Store API and display them
+        document.addEventListener('DOMContentLoaded', () => {
+            const productsContainer = document.querySelector('.products');
+
+            fetch('https://fakestoreapi.com/products')
+                .then(response => response.json())
+                .then(products => {
+                    products.forEach(product => {
+                        const productCard = document.createElement('div');
+                        productCard.classList.add('product-card');
+                        productCard.innerHTML = `
+                            <img src="${product.image}" alt="${product.title}">
+                            <h3>${product.title}</h3>
+                            <p>$${product.price}</p>
+                            <button>Add to Cart</button>
+                        `;
+                        productsContainer.appendChild(productCard);
+                    });
+                })
+                .catch(error => console.error('Error fetching products:', error));
+        });
+        
+        //Compte in cart button when clic on add to cart
+        document.addEventListener('click', (event) => {
+            if (event.target.tagName === 'BUTTON' && event.target.textContent === 'Add to Cart') {
+                const cartButton = document.getElementById('cart-compte');
+                let count = parseInt(cartButton.textContent.match(/\d+/)[0]);
+                count++;
+                cartButton.textContent = `Cart (${count})`;
+            }
+        });
+        
+        // Handle contact form submission
+        document.querySelector('.contact form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            alert('Thank you for contacting us!');
+            event.target.reset();
+        });
+    </script>
+</body>
+</html>
